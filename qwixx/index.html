@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="online score sheet for dice game qwixx">
     <link href="styles/style.css" rel="stylesheet">
     <script src="qwixx.js" defer></script>
     <title>Qwixx Game Board</title>
+    <!-- This is intended for users with the physical game and/or a rule book -->
 </head>
 <body>
     <header>
-        <h1>Qwixx</h1>
-      
+        <h1>Qwixx - The Score Sheet</h1>
     </header>
     <main>
         <section class="sheet">
@@ -75,10 +76,10 @@
             <section id="failings">
                 <p>-5 points</p>
                 <!-- <section> -->
-                    <button class="fail"></button>
-                    <button class="fail"></button>
-                    <button class="fail"></button>
-                    <button class="fail"></button>
+                    <button class="fail" aria-label="missedPoints"></button>
+                    <button class="fail" aria-label="missedPoints"></button>
+                    <button class="fail" aria-label="missedPoints"></button>
+                    <button class="fail" aria-label="missedPoints"></button>
                 <!-- </section> -->
             </section>
             
@@ -92,5 +93,8 @@
             <button class="close-viewer">X</button>
         </dialog>
     </main>
+    <section id="rotate">
+        <p>Please rotate your device.</p>
+    </section>
 </body>
 </html>

@@ -112,21 +112,20 @@ function failed() {
 function eventListonerButtons() {
     const buttons = document.querySelectorAll(".number");
     let i = 0;
-    let clicked = false;
+
     buttons.forEach((button) => {
         button.index = i;
         button.addEventListener("click", (event) => {
-
-            if(clicked == false) {
-                
+   
                 if(rules(button) == true) {
                     crossedOff(event.target);
-
+                    console.log("clicked")
                 }
-            }
-            else {
-                console.log("already clicked");
-            }
+                else {
+                    console.log("already clicked");
+                    // button.querySelector(".clicked").outerHTML = "";
+                }
+
         });
         i++;
     });

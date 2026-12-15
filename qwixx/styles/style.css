@@ -183,3 +183,21 @@ dialog {
     padding: 3px 6px;
     font-size: 1.5em;
 }
+#rotate {
+    display:none;
+}
+
+/* CSS is designed for users to rotate there phone on their mobile device */
+
+@media(max-width:400px) {
+    main {
+        display:none;
+    }
+
+    #rotate {
+        display:contents;
+        color:brown;
+    }
+
+
+}
