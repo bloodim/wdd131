@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="styles/style.css" rel="stylesheet">
+    <script src="qwixx.js" defer></script>
+    <title>Qwixx Game Board</title>
+</head>
+<body>
+    <header>
+        <h1>Qwixx</h1>
+      
+    </header>
+    <main>
+        <section class="sheet">
+            <section class="row red">
+                <button class="number">2</button>
+                <button class="number">3</button>
+                <button class="number">4</button>
+                <button class="number">5</button>
+                <button class="number">6</button>
+                <button class="number">7</button>
+                <button class="number">8</button>
+                <button class="number">9</button>
+                <button class="number">10</button>
+                <button class="number">11</button>
+                <button class="number">12</button>
+                <button class="lock" id="redLock"><img src="images/lock.svg" alt="Lock"></button>
+            </section>
+            <section class="row yellow">
+                <button class="number">2</button>
+                <button class="number">3</button>
+                <button class="number">4</button>
+                <button class="number">5</button>
+                <button class="number">6</button>
+                <button class="number">7</button>
+                <button class="number">8</button>
+                <button class="number">9</button>
+                <button class="number">10</button>
+                <button class="number">11</button>
+                <button class="number">12</button>
+                <button class="lock" id="yellowLock"><img src="images/lock.svg" alt="Lock"></button>
+            </section>
+            <section class="row green">
+                <button class="number">12</button>
+                <button class="number">11</button>
+                <button class="number">10</button>
+                <button class="number">9</button>
+                <button class="number">8</button>
+                <button class="number">7</button>
+                <button class="number">6</button>
+                <button class="number">5</button>
+                <button class="number">4</button>
+                <button class="number">3</button>
+                <button class="number">2</button>
+                <button class="lock" id="greenLock"><img src="images/lock.svg" alt="Lock"></button>
+            </section>
+            <section class="row blue">
+                <button class="number">12</button>
+                <button class="number">11</button>
+                <button class="number">10</button>
+                <button class="number">9</button>
+                <button class="number">8</button>
+                <button class="number">7</button>
+                <button class="number">6</button>
+                <button class="number">5</button>
+                <button class="number">4</button>
+                <button class="number">3</button>
+                <button class="number">2</button>
+                <button class="lock" id="blueLock"><img src="images/lock.svg" alt="Lock"></button>
+            </section>
+        </section>
+        <section id="buttons">
+            <section id="failings">
+                <p>-5 points</p>
+                <!-- <section> -->
+                    <button class="fail"></button>
+                    <button class="fail"></button>
+                    <button class="fail"></button>
+                    <button class="fail"></button>
+                <!-- </section> -->
+            </section>
+            
+            <button class="key" id="reset">Reset</button>
+            <button id="scoring">Score</button>
+            <button class="key" id="scoreKey">Score Key</button>
+        </section>
+
+        <dialog>
+            <img src="images/scoreSheet.png" alt="qwixx score sheet">
+            <button class="close-viewer">X</button>
+        </dialog>
+    </main>
+</body>
+</html>

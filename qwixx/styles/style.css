@@ -1,0 +1,130 @@
+body {
+    display: grid;
+    place-items: center;
+}
+.sheet {
+    width: 500px;
+}
+
+.yellow {
+    background-color: rgb(241, 233, 0);
+}
+.red {
+    background-color: red;
+}
+.blue {
+    background-color: blue;
+}
+.green {
+    background-color: green;
+}
+
+.sheet {
+     display: flex;
+    flex-direction: column;
+    gap:10px;
+    width: 100%;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    flex-wrap: wrap;
+    gap: 5px;
+    width:100%;
+}
+.number {
+    background-color: white;
+    opacity: 0.9;
+    border: none;
+    /* padding: 50px; */
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    position: relative;
+}
+.lock {
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    border: none;
+}
+.lock img {
+    width: 100%;
+    height: 100%;
+}
+main {
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+header {
+    display: flex;
+    justify-content: space-evenly;
+    gap:10px;
+    width: 100%;
+}
+p {
+    margin:auto;
+}
+#buttons {
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+}
+#failings {
+    grid-column: 3/4;
+    margin:auto; 
+    display:flex;
+}
+#reset {
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    align-self: center;
+}
+#scoring {
+    margin:auto;
+    height:50px;
+    width:100px;
+    border-radius: 5px;
+}
+.fail {
+    width: 20px;
+    height: 30px;
+    font-size:1em;
+    padding:0px;
+    margin-left:3px;
+}
+.key {
+    width: 100px;
+    height: 30px;
+    margin:auto;
+}
+.clicked {
+    position: absolute;
+    top: -8px;   
+    left: 2px;   
+    font-size: 50px; 
+}
+
+dialog img {
+    width: 90%;
+    display: block;
+    margin: 20vh auto;
+    border: none;
+    box-shadow: none;
+    border-radius: 0px;
+}
+dialog {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,.75);
+}
+.close-viewer {
+    position: absolute;
+    top: 10vh;
+    right: 2vh;
+    padding: 3px 6px;
+    font-size: 1.5em;
+}
