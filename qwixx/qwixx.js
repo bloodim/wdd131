@@ -6,6 +6,11 @@ let clickedRed = 0;
 let clickedBlue = 0;
 let clickedGreen = 0;
 let minusPoints = 0;
+let redState = false;
+let yellowState = false;
+let greenState = false;
+let blueState = false;
+
 
 function finalScore() {
     // grabing each marked off square in a single row
@@ -70,11 +75,22 @@ function rowLock(color, lockId) {
                 // lock.classList.add("locked")
                 if(color === "yellow") {
                     lock.style.backgroundColor = "rgb(241, 233, 0)";
+                    yellowState = true;
                 }
                 else {
                     lock.style.backgroundColor = color;
+                    if(color === "red") {
+                        redState = true;
+                    }
+                    else if(color === "green"){
+                        greenState = true;
+                    }
+                    else if(color === "blue") {
+                        blueState = true;
+                    }
+                
                 }
-           
+                
 
             }
         })
@@ -102,7 +118,7 @@ function eventListonerButtons() {
         button.addEventListener("click", (event) => {
 
             if(clicked == false) {
-
+                
                 if(rules(button) == true) {
                     crossedOff(event.target);
 
@@ -126,73 +142,84 @@ function rules(button) {
     let trial = false;
     if(button.index > -1 && button.index < 11) {
         let currentAttempt = button.index;
-        if(clickedRed > 0) {
-                if (currentAttempt > clickedRed) {
-                    clickedRed = currentAttempt;
-                    trial = true;          
-                }
-                else {
-                    trial = false;
-                }
+     
+        if(redState === false) {
+            if(clickedRed > 0) {
+                    if (currentAttempt > clickedRed) {
+                        clickedRed = currentAttempt;
+                        trial = true;          
+                    }
+                    else {
+                        trial = false;
+                    }
+            }
+            else {
+                clickedRed = button.index;
+                trial = true;
+            }
         }
-        else {
-            clickedRed = button.index;
-            trial = true;
-        }
+   
         
     }
     else if(button.index > 10 && button.index < 22) {
         let currentAttempt = button.index;
-        if(clickedYellow > 0) {
-                if (currentAttempt > clickedYellow) {
-                    clickedYellow = currentAttempt;
-                    trial = true;           
+        if(yellowState === false) {
+            if(clickedYellow > 0) {
+                        if (currentAttempt > clickedYellow) {
+                            clickedYellow = currentAttempt;
+                            trial = true;           
+                        }
+                        else {
+                            trial = false;
+                        }
                 }
                 else {
-                    trial = false;
+                    clickedYellow = button.index;
+                    trial = true;
                 }
-        }
-        else {
-            clickedYellow = button.index;
-            trial = true;
         }
         
     }
     else if(button.index > 21 && button.index < 33) {
         let currentAttempt = button.index;
-        if(clickedGreen > 0) {
-                if (currentAttempt > clickedGreen) {
-                    clickedGreen = currentAttempt;
-                    trial = true;
-          
-                }
-                else {
-                    trial = false;
-                }
-        }
-        else {
-            clickedGreen = button.index;
-            trial = true;
-        }
+        if(greenState === false) {
+            if(clickedGreen > 0) {
+                    if (currentAttempt > clickedGreen) {
+                        clickedGreen = currentAttempt;
+                        trial = true;
+            
+                    }
+                    else {
+                        trial = false;
+                    }
+            }
+            else {
+                clickedGreen = button.index;
+                trial = true;
+            }
+        } 
         
     }
     else if(button.index > 32 && button.index < 44) {
         let currentAttempt = button.index;
-        if(clickedBlue > 0) {
+        if(blueState === false) {
+            if(clickedBlue > 0) {
                 if (currentAttempt > clickedBlue) {
                     clickedBlue = currentAttempt;
                     trial = true;
-          
+        
                 }
                 else {
                     trial = false;
                 }
+            }
+            else {
+                clickedBlue = button.index;
+                trial = true;
+            
+            }
         }
-        else {
-            clickedBlue = button.index;
-            trial = true;
-           
-        }
+       
         
     }
     return trial;
@@ -220,6 +247,10 @@ document.querySelector("#reset").addEventListener("click", (event) => {
     clickedBlue = 0;
     clickedGreen = 0;
     minusPoints = 0;
+    redState = false;
+    yellowState = false;
+    greenState = false;
+    blueState = false;
     rowLock("red", "redLock");
     rowLock("green", "greenLock");
     rowLock("blue", "blueLock");
